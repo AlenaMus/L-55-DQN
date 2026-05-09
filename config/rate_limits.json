@@ -1,0 +1,16 @@
+{
+  "yfinance": {
+    "requests_per_minute": 10,
+    "requests_per_hour": 100,
+    "max_concurrent": 2,
+    "burst": {
+      "max_requests": 5,
+      "window_seconds": 10
+    },
+    "retries": {
+      "max_attempts": 3,
+      "backoff_seconds": [1, 2, 4]
+    },
+    "raise_on_exhaustion": true
+  }
+}

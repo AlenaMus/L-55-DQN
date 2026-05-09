@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-8.2.2, pluggy-1.6.0
+PyQt6 6.11.0 -- Qt runtime 6.11.0 -- Qt compiled 6.11.0
+rootdir: C:\AIDevelopmentCourse\L-55-DQN
+plugins: anyio-4.12.1, asyncio-0.23.7, qt-4.5.0, timeout-2.4.0
+asyncio: mode=Mode.STRICT
+timeout: 15.0s
+timeout method: thread
+timeout func_only: False
+collected 73 items / 6 deselected / 67 selected
+
+tests\backend\backtest\test_metrics.py ....                              [  5%]
+tests\backend\data\test_api_gatekeeper.py ..                             [  8%]
+tests\backend\data\test_data_loader.py ...                               [ 13%]
+tests\backend\data\test_preprocessor.py ...                              [ 17%]
+tests\backend\data\test_splitter.py ...                                  [ 22%]
+tests\backend\data\test_windowing.py ....                                [ 28%]
+tests\backend\env\test_trading_env.py .....                              [ 35%]
+tests\backend\inference\test_reasoning.py .....                          [ 43%]
+tests\backend\inference\test_vscore.py ...                               [ 47%]
+tests\backend\models\test_dueling_dqn.py ...                             [ 52%]
+tests\backend\training\test_target_and_epsilon.py ....                   [ 58%]
+tests\ui\test_action_gauge.py .....                                      [ 65%]
+tests\ui\test_app_controller.py ..

@@ -1,0 +1,39 @@
+# --- PyTorch (CUDA 12.8, Blackwell-capable) ------------------------------
+# Required for sm_120 (RTX 5080). Stable cu124 wheels do NOT support Blackwell.
+# Install via:
+#   pip install --pre torch torchvision --index-url \
+#       https://download.pytorch.org/whl/nightly/cu128
+# These constraints document the expected version; the actual install must
+# come from the cu128 index above.
+torch>=2.6.0.dev
+
+# --- Data layer ----------------------------------------------------------
+yfinance>=0.2.40
+pandas>=2.2
+pandas_ta>=0.3.14b
+pyarrow>=15.0
+numpy>=1.26
+scikit-learn>=1.4
+
+# --- UI ------------------------------------------------------------------
+PyQt6>=6.6
+pyqtgraph>=0.13
+mplfinance>=0.12
+
+# --- Telemetry -----------------------------------------------------------
+psutil>=5.9
+nvidia-ml-py>=12.535
+
+# --- Triton (Windows) — required for torch.compile / inductor on Blackwell.
+# Without it, torch.compile is silently disabled and training runs in eager
+# mode at 3–4× slower throughput. Linux users get triton bundled with
+# torch's cu128 wheel; Windows needs the community port.
+triton-windows>=3.6.0; sys_platform == "win32"
+
+# --- Tooling -------------------------------------------------------------
+pytest>=8.0
+pytest-qt>=4.4
+pytest-cov>=5.0
+ruff>=0.4
+black>=24.4
+mypy>=1.10

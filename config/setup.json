@@ -1,0 +1,83 @@
+{
+  "data": {
+    "interval": "1d",
+    "history_years": 10,
+    "warmup_bars": 33,
+    "window_size": 30,
+    "features_count": 10,
+    "base_features": [
+      "log_return",
+      "rsi_14",
+      "macd",
+      "macd_signal",
+      "macd_hist",
+      "bb_pct",
+      "vwap_dist",
+      "volume_norm"
+    ],
+    "portfolio_features": [
+      "position",
+      "unrealised_pnl"
+    ],
+    "split": {
+      "mode": "80_20",
+      "train": 0.8,
+      "val": 0.0,
+      "test": 0.2
+    },
+    "known_tickers": [
+      "AAPL", "MSFT", "GOOGL", "AMZN", "META",
+      "NVDA", "TSLA", "SPY", "QQQ", "JPM"
+    ]
+  },
+  "env": {
+    "action_space": ["BUY", "SELL", "HOLD"],
+    "long_only": true,
+    "transaction_cost_bps": 5.0,
+    "reward_mode": "pnl_delta"
+  },
+  "model": {
+    "body": "conv1d",
+    "trunk_channels": [32, 32, 64, 64],
+    "kernel_size": 3,
+    "head_hidden": 128,
+    "actions": 3,
+    "compile": true,
+    "compile_mode": "default",
+    "amp_dtype": "bf16"
+  },
+  "training": {
+    "device": "cuda:0",
+    "episodes": 50,
+    "cuda_batch_size": 256,
+    "replay_capacity": 100000,
+    "gamma": 0.99,
+    "lr": 1e-4,
+    "tau": 0.005,
+    "target_hard_update_steps": 1000,
+    "target_update_mode": "hard",
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_fraction": 0.5,
+    "grad_clip_norm": 10.0,
+    "huber_loss": true,
+    "vram_log_every_steps": 100,
+    "seed": 42
+  },
+  "inference": {
+    "future_overlay_steps": 20,
+    "vscore_mode": "max_q_normalized",
+    "rsi_oversold_threshold": 30.0,
+    "rsi_overbought_threshold": 70.0,
+    "bb_lower_threshold": 0.05,
+    "bb_upper_threshold": 0.95,
+    "volume_spike_zscore": 2.0
+  },
+  "ui": {
+    "theme": "dark",
+    "telemetry_hz": 1.0,
+    "future_overlay_color": "#00E5FF",
+    "candle_bull_color": "#00C853",
+    "candle_bear_color": "#D50000"
+  }
+}

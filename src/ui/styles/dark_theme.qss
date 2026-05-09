@@ -1,0 +1,113 @@
+/* DQN Trading System — dark theme */
+
+QMainWindow, QWidget {
+    background-color: #121212;
+    color: #FFFFFF;
+    font-family: "Segoe UI", "Inter", sans-serif;
+    font-size: 12px;
+}
+
+QFrame#card {
+    background-color: #1E1E1E;
+    border: 1px solid #3A3A3A;
+    border-radius: 6px;
+}
+
+QLabel#cardTitle {
+    font-weight: bold;
+    font-size: 13px;
+    padding: 4px;
+}
+
+QLabel#actionLabel {
+    font-size: 28px;
+    font-weight: bold;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel#actionLabel[action="BUY"]    { color: #00C853; }
+QLabel#actionLabel[action="SELL"]   { color: #D50000; }
+QLabel#actionLabel[action="HOLD"]   { color: #FFB300; }
+QLabel#actionLabel[action="WAITING"]{ color: #9E9E9E; }
+
+QLineEdit, QComboBox, QDateEdit {
+    background-color: #1E1E1E;
+    border: 1px solid #3A3A3A;
+    border-radius: 3px;
+    padding: 3px 6px;
+    color: #FFFFFF;
+    selection-background-color: #00C853;
+}
+
+QLineEdit[invalid="true"], QDateEdit[invalid="true"] {
+    border: 1px solid #D50000;
+}
+
+QPushButton {
+    background-color: #2A2A2A;
+    border: 1px solid #3A3A3A;
+    border-radius: 4px;
+    padding: 5px 12px;
+    color: #FFFFFF;
+}
+
+QPushButton:hover:!disabled {
+    background-color: #3A3A3A;
+}
+
+QPushButton:pressed:!disabled {
+    background-color: #00C853;
+    color: #000000;
+}
+
+QPushButton:disabled {
+    color: #6E6E6E;
+    background-color: #1A1A1A;
+    border: 1px solid #2A2A2A;
+}
+
+QProgressBar {
+    background-color: #1E1E1E;
+    border: 1px solid #3A3A3A;
+    border-radius: 3px;
+    text-align: center;
+    color: #FFFFFF;
+}
+
+QProgressBar::chunk {
+    background-color: #00C853;
+    border-radius: 2px;
+}
+
+QStatusBar {
+    background-color: #181818;
+    color: #FFFFFF;
+    border-top: 1px solid #3A3A3A;
+}
+
+QStatusBar QLabel {
+    padding: 0 8px;
+    border-right: 1px solid #2A2A2A;
+}
+
+QLabel#deviceSegment {
+    font-family: Consolas, "Courier New", monospace;
+}
+
+QLabel#toast {
+    background-color: rgba(213, 0, 0, 220);
+    color: #FFFFFF;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-weight: bold;
+}
+
+QSplitter::handle {
+    background-color: #2A2A2A;
+}
+
+QToolTip {
+    background-color: #1E1E1E;
+    color: #FFFFFF;
+    border: 1px solid #3A3A3A;
+}
